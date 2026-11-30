@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Studio Kobo Ceramic Preview",
+    "concept": "Monolithic glazed vessels presented in an exhibition catalog leaflet.",
+    "energy": "quiet",
+    "printDirection": "Architectural monograph announcement card with generous silent margin.",
+    "palette": ["#FAF7F0", "#4A5A42", "#232629"],
+    "onImageText": {
+      "headline": "STUDIO KOBO PREVIEW",
+      "dateLine": "Sunday, June 14",
+      "venue": "Studio Kobo"
+    },
+    "image": {
+      "subject": "Sculptural stoneware vessel silhouette cast in soft gallery light",
+      "composition": "Balanced Swiss column layout with crisp rules and open breathing room",
+      "materials": "Heavy matte archival rag stock with deep mineral spot ink",
+      "lighting": "Even diffused northern gallery skylight"
+    },
+    "caption": "Preview new ceramic works at Studio Kobo on Sunday, June 14."
+  }
+}

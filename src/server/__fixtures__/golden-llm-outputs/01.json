@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Mercer Rooftop Supper",
+    "concept": "Seasonal natural wine supper above Mercer Alley with hand-set menu typography.",
+    "energy": "warm",
+    "printDirection": "Letterpress dinner card on thick deckle cotton stock with oxblood ink.",
+    "palette": ["#F5EFE6", "#1C1A19", "#8E2B2B", "#C78B45"],
+    "onImageText": {
+      "headline": "MERCER ROOFTOP SUPPER",
+      "dateLine": "Friday, May 16",
+      "venue": "314 Mercer Alley"
+    },
+    "image": {
+      "subject": "Hand-thrown stoneware wine pitcher and olive branch shadow across linen",
+      "composition": "Asymmetric vertical poster grid with bold centered title block",
+      "materials": "Uncoated 320gsm cotton paper stock with matte letterpress ink",
+      "lighting": "Warm late-afternoon sidelight casting soft architectural shadows"
+    },
+    "caption": "Join us on Saturday, May 16 at 314 Mercer Alley for a rooftop supper and natural wine."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "raw": {
+    "title": "Design Systems Summit Reception",
+    "concept": "Swiss modernist exhibition poster announcing an evening keynote reception.",
+    "energy": "quiet",
+    "printDirection": "International Typographic Style grid poster with crisp hairline dividers.",
+    "palette": ["#F4F6F8", "#101828", "#1D4ED8", "#64748B"],
+    "onImageText": {
+      "headline": "DESIGN SYSTEMS SUMMIT EVENING RECEPTION AND KEYNOTE COCKTAIL HOUR EXTRA LONG LINE",
+      "dateLine": "Wednesday, September 10, 2026 — Doors Open at 6:30 PM Sharp",
+      "venue": "Pier 27 Waterfront Pavilion Main Atrium Hall San Francisco California"
+    },
+    "image": {
+      "subject": "Modular architectural grid diagram composed of intersecting geometric paper planes",
+      "composition": "Strict 12-column Swiss poster architecture with crisp typographic hierarchy",
+      "materials": "Smooth uncoated archival presentation board with matte offset ink",
+      "lighting": "Clean even studio daylight with subtle edge shadows"
+    },
+    "caption": "Join fellow systems engineers and designers at Pier 27 Pavilion on Thursday, September 10."
+  },
+  "repairResponse": "{\"title\":\"Design Systems Summit Reception\",\"concept\":\"Swiss modernist exhibition poster announcing an evening keynote reception.\",\"energy\":\"quiet\",\"printDirection\":\"International Typographic Style grid poster with crisp hairline dividers.\",\"palette\":[\"#F4F6F8\",\"#101828\",\"#1D4ED8\",\"#64748B\"],\"onImageText\":{\"headline\":\"DESIGN SYSTEMS SUMMIT\",\"dateLine\":\"Thursday, September 10\",\"venue\":\"Pier 27 Pavilion\"},\"image\":{\"subject\":\"Modular architectural grid diagram composed of intersecting geometric paper planes\",\"composition\":\"Strict 12-column Swiss poster architecture with crisp typographic hierarchy\",\"materials\":\"Smooth uncoated archival presentation board with matte offset ink\",\"lighting\":\"Clean even studio daylight with subtle edge shadows\"},\"caption\":\"Join fellow systems engineers and designers at Pier 27 Pavilion on Thursday, September 10.\"}"
+}

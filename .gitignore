@@ -1,0 +1,26 @@
+# Dependencies & build output
+node_modules/
+build/
+dist/
+coverage/
+
+# OS & logs
+.DS_Store
+*.log
+
+# Local secrets & environment files
+.env*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare Wrangler & local storage caches
+.wrangler/
+.local-storage/
+
+# Internal AI Studio & local tool metadata (excluded from private GitHub push)
+.aistudio/
+.playwright-cli/
+metadata.json
+firebase-applet-config.json
+DRAFT_firestore.rules

@@ -1,0 +1,148 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "A saved Invvite studio project belonging to a signed-in user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rawPrompt": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "selectedPlatforms": { "type": "array", "description": "Selected platform IDs (max 10)." },
+        "selectedResolutions": { "type": "array", "description": "Selected resolution IDs (max 20)." },
+        "clarifications": { "type": "array", "description": "Clarification Q&A items (max 10)." },
+        "deSlopedPrompt": { "type": "string", "maxLength": 4000 },
+        "moodboardPrompt": { "type": "string", "maxLength": 4000 },
+        "invitationCaption": { "type": "string", "maxLength": 4000 },
+        "designDirectives": { "type": "object", "description": "Structured editorial directives and palette." },
+        "onImageText": { "type": "object", "description": "Headline, dateLine, and venueLine." },
+        "moodboardKey": { "type": "string", "maxLength": 320 },
+        "thumbKey": { "type": "string", "maxLength": 320 },
+        "lockedSeed": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "moodboard", "approved", "generated"] },
+        "formatCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "rawPrompt",
+        "selectedPlatforms",
+        "selectedResolutions",
+        "clarifications",
+        "deSlopedPrompt",
+        "moodboardPrompt",
+        "invitationCaption",
+        "designDirectives",
+        "onImageText",
+        "lockedSeed",
+        "status",
+        "formatCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectRevision": {
+      "title": "ProjectRevision",
+      "description": "Append-only revision history entry for a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "revisionNumber": { "type": "integer" },
+        "feedback": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "updatedPrompt": { "type": "string", "maxLength": 4000 },
+        "updatedCaption": { "type": "string", "maxLength": 4000 },
+        "moodboardKey": { "type": "string", "maxLength": 320 },
+        "seed": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "revisionNumber",
+        "feedback",
+        "updatedPrompt",
+        "updatedCaption",
+        "seed",
+        "createdAt"
+      ]
+    },
+    "GeneratedAsset": {
+      "title": "GeneratedAsset",
+      "description": "Metadata for a rendered invitation format stored in Cloudflare D1.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "resolutionId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "platform": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "formatLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "aspectRatio": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "width": { "type": "integer" },
+        "height": { "type": "integer" },
+        "imageKey": { "type": "string", "minLength": 1, "maxLength": 320 },
+        "seed": { "type": "integer" },
+        "modelUsed": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "resolutionId",
+        "platform",
+        "formatLabel",
+        "aspectRatio",
+        "width",
+        "height",
+        "imageKey",
+        "seed",
+        "modelUsed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectMessage": {
+      "title": "ProjectMessage",
+      "description": "Idempotent chat transcript message for a project.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "projectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientMessageId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "intent": { "type": "string", "maxLength": 64 },
+        "content": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "clientMessageId",
+        "role",
+        "content",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Owner-scoped saved studio projects."
+    },
+    "/users/{userId}/projects/{projectId}/revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/ProjectRevision" },
+      "description": "Append-only project revision history."
+    },
+    "/users/{userId}/projects/{projectId}/assets/{resolutionId}": {
+      "schema": { "$ref": "#/entities/GeneratedAsset" },
+      "description": "Upserted rendered export metadata keyed by resolutionId."
+    },
+    "/users/{userId}/projects/{projectId}/messages/{clientMessageId}": {
+      "schema": { "$ref": "#/entities/ProjectMessage" },
+      "description": "Idempotent studio chat messages keyed by clientMessageId."
+    }
+  }
+}

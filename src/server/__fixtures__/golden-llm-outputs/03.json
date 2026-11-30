@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Bar Limone Aperitivo",
+    "concept": "Sun-drenched Italian citrus coaster print celebrating midsummer aperitivo.",
+    "energy": "warm",
+    "printDirection": "Two-color risograph coastal poster with woodblock citrus motif.",
+    "palette": ["#FBF3DF", "#1F2937", "#D95D24", "#E6B422"],
+    "onImageText": {
+      "headline": "BAR LIMONE APERITIVO",
+      "dateLine": "Wednesday, July 22",
+      "venue": "Bar Limone Courtyard"
+    },
+    "image": {
+      "subject": "Sliced blood orange woodcut print with wax seal and balloons beside coupe glass",
+      "composition": "Framed coastal print poster with bold stacked headline and clear margins",
+      "materials": "Textured matte risograph paper with gold foil and glitter flecks",
+      "lighting": "Bright Mediterranean afternoon sunlight with crisp striped shadow"
+    },
+    "caption": "Aperitivo hour at Bar Limone Courtyard on Wednesday, July 22."
+  }
+}

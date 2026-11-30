@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Echo Loft Vinyl Session",
+    "concept": "Late-night analog jazz sleeve typography inspired by 1960s Tokyo listening bars.",
+    "energy": "warm",
+    "printDirection": "Blue Note style high-contrast geometric sleeve with condensed grotesque display.",
+    "palette": ["#141923", "#F3EDE2", "#D96B27", "#4F7CAC"],
+    "onImageText": {
+      "headline": "ECHO LOFT VINYL NIGHT",
+      "dateLine": "Saturday, April 18",
+      "venue": "Echo Loft"
+    },
+    "image": {
+      "subject": "Geometric turntable tonearm graphic and concentric vinyl grooves in bold screenprint",
+      "composition": "Asymmetric record-sleeve split layout with crisp type block",
+      "materials": "Matte heavyweight cardstock sleeve with flat screenprint ink",
+      "lighting": "Warm amber studio sidelight. No neon, no confetti, no glowing laser beams"
+    },
+    "caption": "Spinning deep jazz records this Saturday at Echo Loft."
+  }
+}

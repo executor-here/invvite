@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Claire & Noah Wedding",
+    "concept": "Timeless botanical monograph card inspired by pressed herbarium plates.",
+    "energy": "quiet",
+    "printDirection": "Debossed fine-press invitation with classic Roman serif and slate ink.",
+    "palette": ["#F7F5F2", "#1C2430", "#6B4E71", "#9CA3AF"],
+    "onImageText": {
+      "headline": "CLAIRE & NOAH",
+      "dateLine": "Saturday, May 23",
+      "venue": "Villa Botanica"
+    },
+    "image": {
+      "subject": "Minimal blind-debossed botanical stem line engraving on archival card",
+      "composition": "Classical centered fine-press symmetry with wide tranquil borders",
+      "materials": "Thick 400gsm mould-made cotton paper with crisp letterpress ink",
+      "lighting": "Soft natural courtyard daylight highlighting paper deboss depth"
+    },
+    "caption": "Celebrate Claire and Noah on Saturday, May 23 at Villa Botanica."
+  }
+}

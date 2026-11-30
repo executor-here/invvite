@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Thursday Coffee Morning",
+    "concept": "Crisp neighborhood roastery handout with bold hand-stamped coffee mark.",
+    "energy": "warm",
+    "printDirection": "Risograph morning café flyer with rounded grotesque headline and roasted tones.",
+    "palette": ["#F9F5EE", "#1E1B18", "#00FF00"],
+    "onImageText": {
+      "headline": "COFFEE MORNING",
+      "dateLine": "Wednesday, April 23",
+      "venue": "Corner Roastery"
+    },
+    "image": {
+      "subject": "Graphic ceramic espresso cup silhouette with rising geometric steam ribbons",
+      "composition": "Balanced editorial card layout with bold top title and crisp bottom details",
+      "materials": "Uncoated recycled kraft-white cardstock with matte risograph ink",
+      "lighting": "Bright warm morning studio daylight"
+    },
+    "caption": "Drop by next Thursday morning for fresh pour-over coffee and warm croissants."
+  }
+}

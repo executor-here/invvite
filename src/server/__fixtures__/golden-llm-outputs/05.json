@@ -1,0 +1,21 @@
+{
+  "raw": {
+    "title": "Cedar Street Housewarming",
+    "concept": "Neighborhood bakery postcard celebrating a bright new apartment.",
+    "energy": "warm",
+    "printDirection": "Offset printed postcard with playful hand-drawn coffee cup stamp.",
+    "palette": ["#F7F1E5", "#1F2421"],
+    "onImageText": {
+      "headline": "CEDAR STREET HOUSEWARMING",
+      "dateLine": "Sunday Afternoon, 2 PM",
+      "venue": "Cedar Street Apt 4B"
+    },
+    "image": {
+      "subject": "Minimalist linocut ceramic pour-over dripper and stacked pastry plates",
+      "composition": "Centered postcard layout with crisp hairline border and wide margins",
+      "materials": "Uncoated warm cream-white bristle card with deep espresso ink",
+      "lighting": "Bright soft morning window light"
+    },
+    "caption": "Stop by our new apartment on Cedar Street this Sunday afternoon for pastries and coffee."
+  }
+}

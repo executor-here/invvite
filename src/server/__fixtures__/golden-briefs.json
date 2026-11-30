@@ -1,0 +1,82 @@
+[
+  {
+    "id": "01",
+    "label": "ISO date dinner party (wrong weekday in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Intimate rooftop dinner party on 2026-05-16 at 314 Mercer Alley, warm candlelight and natural wine.",
+    "expectedDateIso": "2026-05-16",
+    "expectedDateLine": "Saturday, May 16"
+  },
+  {
+    "id": "02",
+    "label": "Month Day gallery opening (cream+olive palette in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Ceramic sculpture exhibition preview on June 14 at Studio Kobo, architectural minimalism.",
+    "expectedDateIso": "2026-06-14",
+    "expectedDateLine": "Sunday, June 14"
+  },
+  {
+    "id": "03",
+    "label": "Day Month summer cocktail (banned props in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Aperitivo hour on 22 July 2026 at Bar Limone courtyard, citrus and coastal print energy.",
+    "expectedDateIso": "2026-07-22",
+    "expectedDateLine": "Wednesday, July 22"
+  },
+  {
+    "id": "04",
+    "label": "Relative 'this Saturday' vinyl night (No-negation clauses in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Late-night jazz vinyl listening session this Saturday at Echo Loft, analog sound and espresso martinis.",
+    "expectedDateIso": "2026-04-18",
+    "expectedDateLine": "Saturday, April 18"
+  },
+  {
+    "id": "05",
+    "label": "No date housewarming (only 2 hexes in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Casual Sunday afternoon housewarming at our new apartment on Cedar Street, pastries and pour-over coffee.",
+    "expectedDateIso": null,
+    "expectedDateLine": null
+  },
+  {
+    "id": "06",
+    "label": "Year rollover January 9 winter supper club (low-contrast palette in raw LLM)",
+    "today": "2026-11-20",
+    "brief": "Winter solstice supper club on January 9 at North Pier Foundry, wood-fired hearth and rye bread.",
+    "expectedDateIso": "2027-01-09",
+    "expectedDateLine": "Saturday, January 9"
+  },
+  {
+    "id": "07",
+    "label": "30th birthday dance night (malformed JSON needing 1-shot repair)",
+    "today": "2026-04-15",
+    "brief": "Maya's 30th birthday dance party on Oct 3 at Club Vermilion, loud graphic disco energy.",
+    "expectedDateIso": "2026-10-03",
+    "expectedDateLine": "Saturday, October 3"
+  },
+  {
+    "id": "08",
+    "label": "Corporate design summit reception (overlong text fields in raw LLM)",
+    "today": "2026-04-15",
+    "brief": "Design Systems Summit evening reception on 2026-09-10 at Pier 27 Pavilion, Swiss editorial typography.",
+    "expectedDateIso": "2026-09-10",
+    "expectedDateLine": "Thursday, September 10"
+  },
+  {
+    "id": "09",
+    "label": "Garden wedding ceremony & dinner (quiet energy, clean output)",
+    "today": "2026-04-15",
+    "brief": "Claire and Noah wedding ceremony and candlelit dinner on May 23, 2026 at Villa Botanica.",
+    "expectedDateIso": "2026-05-23",
+    "expectedDateLine": "Saturday, May 23"
+  },
+  {
+    "id": "10",
+    "label": "Minimal vague brief with 'next Thursday' (wrong weekday + neon hex)",
+    "today": "2026-04-15",
+    "brief": "coffee morning next Thursday",
+    "expectedDateIso": "2026-04-23",
+    "expectedDateLine": "Thursday, April 23"
+  }
+]

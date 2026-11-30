@@ -1,0 +1,376 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isVerifiedNonAnonOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.firebase.sign_in_provider != 'anonymous'
+        && request.auth.token.email_verified == true;
+    }
+
+    function isOptionalNullableString(val, maxLen) {
+      return val == null || (val is string && val.size() <= maxLen);
+    }
+
+    function isStringList(val, maxItems) {
+      return val is list
+        && val.size() <= maxItems
+        && (val.size() == 0 || (val[0] is string && val[0].size() <= 80));
+    }
+
+    function isClarificationList(val) {
+      return val is list
+        && val.size() <= 10
+        && (val.size() == 0 || val[0] is map);
+    }
+
+    function isValidProject(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'title',
+          'rawPrompt',
+          'selectedPlatforms',
+          'selectedResolutions',
+          'clarifications',
+          'deSlopedPrompt',
+          'moodboardPrompt',
+          'invitationCaption',
+          'designDirectives',
+          'onImageText',
+          'lockedSeed',
+          'status',
+          'formatCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'title',
+          'rawPrompt',
+          'selectedPlatforms',
+          'selectedResolutions',
+          'clarifications',
+          'deSlopedPrompt',
+          'moodboardPrompt',
+          'invitationCaption',
+          'designDirectives',
+          'onImageText',
+          'moodboardKey',
+          'thumbKey',
+          'lockedSeed',
+          'status',
+          'formatCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.rawPrompt is string && data.rawPrompt.size() >= 1 && data.rawPrompt.size() <= 4000
+        && isStringList(data.selectedPlatforms, 10)
+        && isStringList(data.selectedResolutions, 20)
+        && isClarificationList(data.clarifications)
+        && data.deSlopedPrompt is string && data.deSlopedPrompt.size() <= 4000
+        && data.moodboardPrompt is string && data.moodboardPrompt.size() <= 4000
+        && data.invitationCaption is string && data.invitationCaption.size() <= 4000
+        && data.designDirectives is map
+        && data.onImageText is map
+        && (!('moodboardKey' in data) || isOptionalNullableString(data.moodboardKey, 320))
+        && (!('thumbKey' in data) || isOptionalNullableString(data.thumbKey, 320))
+        && data.lockedSeed is int
+        && data.status is string && data.status in ['draft', 'moodboard', 'approved', 'generated']
+        && data.formatCount is int && data.formatCount >= 0 && data.formatCount <= 30
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRevision(data, userId, projectId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'revisionNumber',
+          'feedback',
+          'updatedPrompt',
+          'updatedCaption',
+          'seed',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'revisionNumber',
+          'feedback',
+          'updatedPrompt',
+          'updatedCaption',
+          'moodboardKey',
+          'seed',
+          'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.projectId is string && data.projectId == projectId
+        && data.revisionNumber is int && data.revisionNumber >= 1 && data.revisionNumber <= 1000
+        && data.feedback is string && data.feedback.size() >= 1 && data.feedback.size() <= 2000
+        && data.updatedPrompt is string && data.updatedPrompt.size() <= 4000
+        && data.updatedCaption is string && data.updatedCaption.size() <= 4000
+        && (!('moodboardKey' in data) || isOptionalNullableString(data.moodboardKey, 320))
+        && data.seed is int
+        && data.createdAt is timestamp;
+    }
+
+    function isValidAsset(data, userId, projectId, resolutionId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'resolutionId',
+          'platform',
+          'formatLabel',
+          'aspectRatio',
+          'width',
+          'height',
+          'imageKey',
+          'seed',
+          'modelUsed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'resolutionId',
+          'platform',
+          'formatLabel',
+          'aspectRatio',
+          'width',
+          'height',
+          'imageKey',
+          'seed',
+          'modelUsed',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.projectId is string && data.projectId == projectId
+        && data.resolutionId is string && data.resolutionId == resolutionId && data.resolutionId.size() <= 64
+        && data.platform is string && data.platform.size() >= 1 && data.platform.size() <= 64
+        && data.formatLabel is string && data.formatLabel.size() >= 1 && data.formatLabel.size() <= 80
+        && data.aspectRatio is string && data.aspectRatio.size() >= 1 && data.aspectRatio.size() <= 20
+        && data.width is int && data.width >= 64 && data.width <= 4096
+        && data.height is int && data.height >= 64 && data.height <= 4096
+        && data.imageKey is string && data.imageKey.size() >= 1 && data.imageKey.size() <= 320
+        && data.seed is int
+        && data.modelUsed is string && data.modelUsed.size() >= 1 && data.modelUsed.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data, userId, projectId, clientMessageId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'clientMessageId',
+          'role',
+          'content',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'clientMessageId',
+          'role',
+          'intent',
+          'content',
+          'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && data.ownerId == request.auth.uid
+        && data.projectId is string && data.projectId == projectId
+        && data.clientMessageId is string && data.clientMessageId == clientMessageId && data.clientMessageId.size() <= 128
+        && data.role is string && data.role in ['user', 'assistant']
+        && (!('intent' in data) || isOptionalNullableString(data.intent, 64))
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 8000
+        && data.createdAt is timestamp;
+    }
+
+    function parentProjectExistsAfter(userId, projectId) {
+      return existsAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId))
+        && getAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    function parentProjectOwned(userId, projectId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/projects/$(projectId))
+        && get(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isVerifiedNonAnonOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid;
+
+      allow list: if isVerifiedNonAnonOwner(userId)
+        && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedNonAnonOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && isValidProject(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedNonAnonOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && isValidProject(incoming(), userId)
+        && existing().ownerId == request.auth.uid
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'rawPrompt',
+          'selectedPlatforms',
+          'selectedResolutions',
+          'clarifications',
+          'deSlopedPrompt',
+          'moodboardPrompt',
+          'invitationCaption',
+          'designDirectives',
+          'onImageText',
+          'moodboardKey',
+          'thumbKey',
+          'lockedSeed',
+          'status',
+          'formatCount',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedNonAnonOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid;
+
+      match /revisions/{revisionId} {
+        allow get: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(revisionId)
+          && existing().ownerId == request.auth.uid
+          && parentProjectOwned(userId, projectId);
+
+        allow list: if isVerifiedNonAnonOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(revisionId)
+          && isValidRevision(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && parentProjectExistsAfter(userId, projectId);
+
+        allow update: if false;
+
+        allow delete: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(revisionId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /assets/{resolutionId} {
+        allow get: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(resolutionId)
+          && existing().ownerId == request.auth.uid
+          && parentProjectOwned(userId, projectId);
+
+        allow list: if isVerifiedNonAnonOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(resolutionId)
+          && isValidAsset(incoming(), userId, projectId, resolutionId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && parentProjectExistsAfter(userId, projectId);
+
+        allow update: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(resolutionId)
+          && isValidAsset(incoming(), userId, projectId, resolutionId)
+          && existing().ownerId == request.auth.uid
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().resolutionId == existing().resolutionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'platform',
+            'formatLabel',
+            'aspectRatio',
+            'width',
+            'height',
+            'imageKey',
+            'seed',
+            'modelUsed',
+            'updatedAt'
+          ])
+          && parentProjectOwned(userId, projectId);
+
+        allow delete: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(resolutionId)
+          && existing().ownerId == request.auth.uid;
+      }
+
+      match /messages/{clientMessageId} {
+        allow get: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(clientMessageId)
+          && existing().ownerId == request.auth.uid
+          && parentProjectOwned(userId, projectId);
+
+        allow list: if isVerifiedNonAnonOwner(userId)
+          && existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(clientMessageId)
+          && isValidMessage(incoming(), userId, projectId, clientMessageId)
+          && incoming().createdAt == request.time
+          && parentProjectExistsAfter(userId, projectId);
+
+        allow update: if false;
+
+        allow delete: if isVerifiedNonAnonOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(clientMessageId)
+          && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}
